@@ -19,6 +19,11 @@ local games = {
 	}
 }
 
+if not games[game.PlaceId] then
+	game:GetService('Players').LocalPlayer:Kick('Brutality: wrong game')
+	return
+end
+
 local function get(path)
 	local suc, res = pcall(function()
 		return game:HttpGet(repo..path, true)
@@ -79,10 +84,6 @@ shared.brutality = {
 		return loadstring(fetch('libraries/ui.luau', root..'/libraries/ui.luau'), 'ui')()
 	end
 }
-
-if not info then
-	return warn('[brutality] this game is not supported ('..game.PlaceId..')')
-end
 
 for _, v in info.assets do
 	pcall(fetch, 'assets/'..info.name..'/'..v, info.dir..'/'..v)
